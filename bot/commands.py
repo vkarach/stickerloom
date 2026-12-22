@@ -46,6 +46,10 @@ def menu(t: Translator, *, admin: bool = False) -> list[BotCommand]:
     ]
 
 
+PRIVACY_URL = "https://vkarach.com/privacy/"
+TERMS_URL = "https://vkarach.com/terms/"
+
+
 def help_content(t: Translator, *, admin: bool = False) -> Text:
     sections = []
     for group in dict.fromkeys(c.group for c in COMMANDS):
@@ -56,4 +60,5 @@ def help_content(t: Translator, *, admin: bool = False) -> Text:
         ]
         if rows:
             sections.append(as_marked_section(Bold(t(group)), *rows, marker="- "))
+    sections.append(Text(t("legal", privacy=PRIVACY_URL, terms=TERMS_URL)))
     return as_list(*sections, sep="\n\n")

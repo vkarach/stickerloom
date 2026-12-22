@@ -45,7 +45,8 @@ async def cmd_start(message: Message, t: Translator) -> None:
 
 @router.message(Command("help"))
 async def cmd_help(message: Message, t: Translator, is_admin: bool = False) -> None:
-    await message.answer(**help_content(t, admin=is_admin).as_kwargs())
+    await message.answer(**help_content(t, admin=is_admin).as_kwargs(),
+                         link_preview_options={"is_disabled": True})
 
 
 @router.message(Command("format"))

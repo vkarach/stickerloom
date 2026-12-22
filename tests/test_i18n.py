@@ -2,6 +2,7 @@ import json
 
 import pytest
 
+from bot.commands import PRIVACY_URL, TERMS_URL, help_content
 from i18n import DEFAULT_LANG, LOCALES_DIR, Translator, known, languages, load
 
 load()
@@ -25,6 +26,13 @@ def test_a_missing_key_is_loud():
 
 def test_a_placeholder_is_filled():
     assert Translator()("pack.done", link="t.me/x") == "Done. t.me/x"
+
+
+def test_help_links_to_the_legal_pages():
+    for lang in languages():
+        text = help_content(Translator(lang)).as_kwargs()["text"]
+        assert PRIVACY_URL in text
+        assert TERMS_URL in text
 
 
 def test_ukrainian_picks_one_of_three_forms():

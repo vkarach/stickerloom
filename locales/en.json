@@ -12,6 +12,7 @@
   "group.admin": "Admin",
   "cmd.start": "What this bot does",
   "cmd.help": "Show all commands",
+  "legal": "Privacy: {privacy}\nTerms: {terms}",
   "cmd.cancel": "Stop whatever is in progress",
   "cmd.lang": "Language",
   "cmd.newpack": "Start a pack",
