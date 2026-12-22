@@ -9,6 +9,8 @@ Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
 ExecStart=%h/projects/stickerloom/.venv/bin/python -m bot.main
 Restart=always
 RestartSec=5
+# bot.log already has it all and expires
+StandardOutput=null
 
 [Install]
 WantedBy=default.target

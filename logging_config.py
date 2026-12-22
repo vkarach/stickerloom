@@ -1,6 +1,7 @@
 import logging
 import logging.config
-from datetime import datetime
+import time
+from logging.handlers import TimedRotatingFileHandler
 from pathlib import Path
 
 
@@ -10,12 +11,21 @@ class CenteredLevelFormatter(logging.Formatter):
         return super().format(record)
 
 
+class ExpiringFileHandler(TimedRotatingFileHandler):
+    def getFilesToDelete(self):
+        cutoff = time.time() - self.backupCount * 86400
+        folder = Path(self.baseFilename).parent
+        return [str(p) for p in folder.glob("*.log*") if p.stat().st_mtime < cutoff]
+
+
 BASE_DIR = Path(__file__).resolve().parent
 LOG_DIR = BASE_DIR / "logs"
 LOG_DIR.mkdir(exist_ok=True)
 
-timestamp = datetime.now().strftime("%d.%m.%Y_%H-%M-%S")
-LOG_FILE = LOG_DIR / f"log_{timestamp}.log"
+LOG_FILE = LOG_DIR / "bot.log"
+
+# the privacy policy promises this limit
+LOG_DAYS = 14
 
 LOG_LEVEL = "DEBUG"
 
@@ -33,10 +43,12 @@ LOGGING_CONFIG = {
     },
     "handlers": {
         "file": {
-            "class": "logging.FileHandler",
+            "()": ExpiringFileHandler,
             "level": LOG_LEVEL,
             "formatter": "detailed",
             "filename": str(LOG_FILE),
+            "when": "midnight",
+            "backupCount": LOG_DAYS,
             "encoding": "utf-8",
         },
         "console": {
